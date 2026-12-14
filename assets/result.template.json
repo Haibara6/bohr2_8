@@ -1,0 +1,19 @@
+{
+  "case_id": "REQUIRED",
+  "status": "success",
+  "artifacts": [
+    {"path": "slides.pptx", "kind": "presentation", "description": "可编辑演示源文件"},
+    {"path": "slides.pdf", "kind": "render", "description": "渲染预览"},
+    {"path": "evidence_map.json", "kind": "evidence", "description": "页级证据映射"},
+    {"path": "outline.json", "kind": "outline", "description": "页级大纲"},
+    {"path": "notes.md", "kind": "notes", "description": "讲解备注"}
+  ],
+  "sources": {
+    "paper": "论文/材料文件名（实际值）",
+    "template": "模板文件名（实际值）",
+    "tools": ["python-pptx", "office-renderer", "pdf-text-tool"]
+  },
+  "uncertainty": [],
+  "change_log": [],
+  "output_contract": {}
+}

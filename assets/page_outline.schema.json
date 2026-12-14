@@ -1,0 +1,60 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "PageOutline",
+  "type": "object",
+  "required": ["case_id", "title", "pages"],
+  "properties": {
+    "case_id": {"type": "string", "description": "来自 /input/case.json 的 case_id"},
+    "title": {"type": "string", "description": "演示总标题（可含副标题）"},
+    "audience": {"type": "string", "description": "听众与场景，如 组会/答辩/会议"},
+    "page_limit": {"type": "integer", "minimum": 1, "description": "页数上限（来自约束）"},
+    "pages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["page_no", "layout", "title", "claim", "evidence"],
+        "properties": {
+          "page_no": {"type": "integer", "minimum": 1},
+          "layout": {"type": "string", "enum": ["title", "section", "content", "figure", "comparison", "conclusion"]},
+          "title": {"type": "string", "description": "页标题，一句话，≤ 一行"},
+          "claim": {"type": "string", "description": "本页唯一主张，一句话"},
+          "bullets": {
+            "type": "array",
+            "items": {"type": "string"},
+            "maxItems": 5,
+            "description": "要点，短语式 2-4 条"
+          },
+          "figures": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["ref", "kind", "locator"],
+              "properties": {
+                "ref": {"type": "string", "description": "如 Fig. 3 / Table 1 / Eq. (2)"},
+                "kind": {"type": "string", "enum": ["data", "schematic", "table", "formula"]},
+                "locator": {"type": "string", "description": "如 §3.2 / p.5"},
+                "image": {"type": "string", "description": "可选：裁出的图片路径，如 /app/work/figures/fig3.png"},
+                "caption": {"type": "string"}
+              }
+            }
+          },
+          "evidence": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": ["type", "ref", "locator"],
+              "properties": {
+                "type": {"type": "string", "enum": ["figure", "table", "section", "page", "formula"]},
+                "ref": {"type": "string"},
+                "locator": {"type": "string"},
+                "support_level": {"type": "string", "enum": ["direct", "inferred", "partial"]}
+              }
+            }
+          },
+          "notes": {"type": "string", "description": "讲解备注：过渡、强调、被问时的补充证据；不得复读页面文字"}
+        }
+      }
+    }
+  }
+}
